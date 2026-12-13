@@ -3,7 +3,14 @@
 **Team Jam · ISOM 835**  
 Anshuman Agrawal, Alizeh Asif and Hoang Phuc Ly (Jerry)
 
-[Open in Google Colab](https://colab.research.google.com/github/agrawalanshuman/uk-retail-order-forecasting/blob/main/TeamJam_notebook.ipynb) · [Gradio simulator](http://127.0.0.1:7860/) · [Backup dashboard](http://localhost:8000/) · [Decision memo](TeamJam_memo.pdf) · [Presentation](TeamJam_presentation.pdf) · [Executed notebook](TeamJam_notebook.ipynb)
+### Project links
+
+- [Open the notebook in Google Colab](https://colab.research.google.com/github/agrawalanshuman/uk-retail-order-forecasting/blob/main/TeamJam_notebook.ipynb) — run the model and launch an optional temporary demo.
+- [Start the Gradio simulator](#start-the-gradio-simulator) — this link opens the run instructions. After starting it locally, visit <http://127.0.0.1:7860/>.
+- [Start the backup dashboard](#start-the-backup-dashboard) — follow the local server instructions, then visit <http://localhost:8000/>.
+- [Decision memo](TeamJam_memo.pdf) · [Presentation slides](TeamJam_presentation.pdf) · [Notebook file](TeamJam_notebook.ipynb)
+
+**Local links open on the computer running the server.** GitHub displays project files and static images. It does not run the Python simulator. For a hosted demo, open the notebook in Colab and run its demo launch cell while the Colab runtime stays connected.
 
 ## The decision
 
@@ -34,18 +41,31 @@ Enumerate the 15 feasible pairs of four-hour shifts. Assume up to three pickers 
 
 Across [180 shifts](visualizations/roster.csv), 39 choices changed. Simulated cost fell by $1,104 from $26,532 to $25,428 with 68 fewer excess orders. At $6 per excess order the model saved $456 but produced 56 more excess orders. Payroll, worker capacity and customer delay costs require field measurement.
 
-## Interactive Gradio demo
+## Start the Gradio simulator
 
-**Fastest local start** — extract the ZIP, open a terminal in the folder containing app.py and use Python 3.12. No training or UCI download is necessary for the included demo.
+Use Python 3.12. [Download the project ZIP](https://github.com/agrawalanshuman/uk-retail-order-forecasting/archive/refs/heads/main.zip) and extract it, or clone the repository. Open Terminal (macOS) or PowerShell (Windows) in the project folder containing `app.py`. No model training or UCI download is needed.
+
+**macOS — Terminal**
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r demo-requirements.txt
 python app.py
 ```
 
-On Windows PowerShell replace the activation line with `.venv\Scripts\Activate.ps1`. Open [the local Gradio app](http://127.0.0.1:7860/) in your browser. Stop the server with Ctrl+C before launching another copy. Both localhost links require the corresponding server to run on the viewer’s computer.
+**Windows — PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r demo-requirements.txt
+python app.py
+```
+
+If PowerShell blocks activation, run `.venv\Scripts\python.exe -m pip install -r demo-requirements.txt` and `.venv\Scripts\python.exe app.py` from the project folder. Keep the terminal open, then click [Open the Gradio simulator](http://127.0.0.1:7860/). Stop it with Ctrl+C. The link works on the computer running the app.
+
+![Gradio simulator forecast and explanation example](visualizations/Peak.png)
 
 **Google Colab** — [open the notebook](https://colab.research.google.com/github/agrawalanshuman/uk-retail-order-forecasting/blob/main/TeamJam_notebook.ipynb) after publication or upload TeamJam_notebook.ipynb directly. Run all cells in a fresh runtime. Section 8 embeds the app code and creates its own files. Set `LAUNCH_DEMO = True` and rerun just that cell. Colab generates a temporary public URL. Anyone with the link can access the demo until it stops or expires. Keep the runtime connected. Turn the toggle off and rerun the cell to close it. Use only this public dataset.
 
@@ -58,15 +78,25 @@ On Windows PowerShell replace the activation line with `.venv\Scripts\Activate.p
 
 The standalone app reads a native LightGBM text model and aggregate hourly features in `demo_data/`. The selected forecast and its contributions are calculated at runtime. Ranges come from the notebook’s frozen MAPIE calibration. Plans are recomputed for all 90 dates. The selected date controls the two-shift detail. Actual counts enter only retrospective scoring. Run `python check_demo.py` to compare the live model and all saved roster decisions. To update the model, rerun the full notebook and restart the app.
 
-## Backup HTML dashboard
+## Start the backup dashboard
 
-From the unzipped repository root, start a server with Python 3. No model installation is required to view the exported results.
+The dashboard replays supplied results and needs no model packages. Open a second Terminal or PowerShell window in the project folder.
+
+**macOS — Terminal**
 
 ```bash
-python -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://localhost:8000/](http://localhost:8000/) on that computer. On Windows use `py` if needed. Select any test date to inspect both plans and 24 hourly forecasts. Stop with Ctrl+C. The viewer replays historical data.
+**Windows — PowerShell**
+
+```powershell
+py -3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Keep the terminal open, then click [Open the backup dashboard](http://localhost:8000/). Choose a forecast date to view two staffing shifts and 24 hourly forecasts. Stop with Ctrl+C. This link works on the computer running the server.
+
+![Backup dashboard error chart](visualizations/slices.png)
 
 ## Reproduce the notebook
 
