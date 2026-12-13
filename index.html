@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team Jam | UK order forecast</title>
+<style>body{margin:auto;max-width:960px;padding:4vw;font:17px/1.5 system-ui;color:#101a31;background:#f8f8f6;border-top:6px solid #2563eb}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;margin:12px 0}a,b{color:#164ebe}nav{display:flex;gap:22px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;background:white}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:right}th{background:#101a31;color:white}input,button{font:inherit;padding:6px}div{overflow:auto}img{width:100%}summary{cursor:pointer;color:#164ebe;margin-top:26px}small{color:#45536b}tr:nth-child(14),tr:nth-child(15),tr:nth-child(16),tr:nth-child(17){background:#fff2dc}</style>
+<nav><b>TEAM JAM / ISOM 835</b><a href="http://127.0.0.1:7860/">Gradio (start app.py)</a><a href="TeamJam_memo.pdf">Memo</a><a href="TeamJam_presentation.pdf">Slides</a><a href="TeamJam_notebook.ipynb" download>Notebook</a></nav>
+<h1>Tomorrow’s warehouse shifts</h1>
+<p>Replay the 90-day UK backtest. LightGBM reduced hourly error by <b>18.6%</b>. At $12 per excess order, simulated cost fell by <b>$1,104</b>. Midday ranges covered only 56.1% of hours.</p>
+<label>Forecast date <input type="date" id="day" min="2011-09-10" max="2011-12-08" value="2011-11-14"></label>
+<h2>Four-hour staffing plan</h2><small>Each picker costs $72 and handles 20 orders per block. Daily labor budget is $360. Costs include simulated overflow.</small><div id="plan"></div>
+<h2>Hourly orders</h2><small>Orange marks the midday shift. Ranges target 90% coverage. Actual counts appear for retrospective evaluation only.</small><div id="hours"></div>
+<details><summary>Inspect model errors and explanations</summary>
+<img src="visualizations/slices.png" alt="Errors by shift, weekday and month">
+<img src="visualizations/intervals.png" alt="Interval coverage">
+<img src="visualizations/Peak.png" alt="November 23 peak explanation">
+<img src="visualizations/Quiet.png" alt="September 10 quiet explanation">
+<img src="visualizations/Borderline.png" alt="October 20 borderline explanation"></details>
+<script>
+const dateBox=document.querySelector('#day')
+async function read(name){let r=await fetch('visualizations/'+name+'.csv');if(!r.ok)throw Error(name);return (await r.text()).trim().split(/\r?\n/).slice(1).map(x=>x.split(','))}
+function table(id,headers,rows){document.getElementById(id).innerHTML='<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const num=x=>Number(x).toFixed(2)
+Promise.all([read('roster'),read('hourly')]).then(([r,h])=>{
+function update(){let d=dateBox.value;if(!d||!dateBox.validity.valid)return
+table('plan',['Start','Orders','Prior pickers','Model pickers','Prior cost','Model cost'],r.filter(a=>a[0]==d).map(a=>[a[1]+':00',a[2],a[5],a[7],'$'+a[6],'$'+a[8]]))
+table('hours',['Time','Last week','Forecast','90% range','Actual'],h.filter(a=>a[0].startsWith(d)).map(a=>[a[0].slice(11,16),+a[2],num(a[3]),num(a[4])+' – '+num(a[5]),a[1]]))}
+dateBox.onchange=update;update()}).catch(()=>document.querySelector('#plan').textContent='Start the local server using the README and check the CSV files.')
+</script></html>

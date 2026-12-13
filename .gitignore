@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.env
+.gradio/
+.env.*
+venv/
+env/
+*.pem
+*.key
+credentials*.json
+secrets.*
+.pytest_cache/
+.cache/
