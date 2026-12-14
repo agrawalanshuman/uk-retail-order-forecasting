@@ -5,8 +5,6 @@ Anshuman Agrawal, Alizeh Asif and Hoang Phuc Ly (Jerry)
 
 ### Project links
 
-- [Read the end-to-end project guide](PROJECT_GUIDE.md) — follow the workflow from source transactions through the forecasts, staffing simulation, and demos.
-
 - [Open the notebook in Google Colab](https://colab.research.google.com/github/agrawalanshuman/uk-retail-order-forecasting/blob/main/TeamJam_notebook.ipynb) — run the model and launch an optional temporary demo.
 - [Start the Gradio simulator](#start-the-gradio-simulator) — this link opens the run instructions. After starting it locally, visit <http://127.0.0.1:7860/>.
 - [Start the backup dashboard](#start-the-backup-dashboard) — follow the local server instructions, then visit <http://localhost:8000/>.
