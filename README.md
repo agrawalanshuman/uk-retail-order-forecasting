@@ -113,4 +113,4 @@ python -m jupyter lab TeamJam_notebook.ipynb
 
 Run all cells from the repository root. The notebook uses pandas, NumPy, scikit-learn, LightGBM, Optuna, MAPIE, SHAP and Matplotlib. It writes tables and charts to [visualizations](visualizations/). Confirm [scores](visualizations/scores.csv) and the 180-row roster before using updated outputs. Package or platform differences may slightly change results.
 
-AI assistance included Gemini and Codex for coding and interpretation, plus Codex for revision and execution.
+The team received support from Gemini, ChatGPT, and Codex for coding and understanding new methods.
