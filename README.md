@@ -8,7 +8,7 @@ Anshuman Agrawal, Alizeh Asif and Hoang Phuc Ly (Jerry)
 - [Open the notebook in Google Colab](https://colab.research.google.com/github/agrawalanshuman/uk-retail-order-forecasting/blob/main/TeamJam_notebook.ipynb) — run the model and launch an optional temporary demo.
 - [Start the Gradio simulator](#start-the-gradio-simulator) — this link opens the run instructions. After starting it locally, visit <http://127.0.0.1:7860/>.
 - [Start the backup dashboard](#start-the-backup-dashboard) — follow the local server instructions, then visit <http://localhost:8000/>.
-- [Decision memo](TeamJam_memo.pdf) · [Presentation slides](TeamJam_presentation.pdf) · [Notebook file](TeamJam_notebook.ipynb)
+- [Decision memo](TeamJam_memo.pdf) · [Presentation slides (PDF)](presentation/TeamJam_presentation.pdf) · [Editable presentation (PowerPoint)](presentation/TeamJam_UK_Retail.pptx) · [Notebook file](TeamJam_notebook.ipynb)
 
 **Local links open on the computer running the server.** GitHub displays project files and static images. It does not run the Python simulator. For a hosted demo, open the notebook in Colab and run its demo launch cell while the Colab runtime stays connected.
 
